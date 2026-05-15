@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Finance Projects</title>
+  <title>Aryan Chakraborty — Finance Projects</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -176,17 +176,78 @@
 
     /* HIDDEN CARDS (for load more) */
     .pcard.hidden { display: none; }
+
+    /* CONTACT OVERLAY */
+    .overlay {
+      display: none;
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(17,17,16,0.55);
+      align-items: center; justify-content: center;
+    }
+    .overlay.open { display: flex; }
+    .contact-panel {
+      background: var(--surface);
+      border: 1px solid var(--border-md);
+      border-radius: 14px;
+      padding: 40px 44px;
+      max-width: 460px; width: 90%;
+    }
+    .contact-panel h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px; font-weight: 400; margin-bottom: 10px;
+    }
+    .contact-panel p {
+      font-size: 13px; line-height: 1.8; color: var(--text-secondary);
+      font-weight: 300; margin-bottom: 28px;
+    }
+    .contact-email {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-md); border-radius: 10px;
+      background: var(--bg); margin-bottom: 20px;
+    }
+    .contact-email span {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px; color: var(--text-primary); flex: 1;
+    }
+    .copy-btn {
+      font-size: 11px; padding: 5px 10px;
+      border: 1px solid var(--border-md); border-radius: 6px;
+      background: var(--surface); color: var(--text-secondary);
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.15s; flex-shrink: 0;
+    }
+    .copy-btn:hover { background: var(--text-primary); color: var(--bg); border-color: var(--text-primary); }
+    .close-btn {
+      font-size: 12px; color: var(--text-tertiary);
+      background: none; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; padding: 0;
+    }
+    .close-btn:hover { color: var(--text-primary); }
   </style>
 </head>
 <body>
 
   <nav>
-    <div class="logo">work<span>.</span></div>
+    <div class="logo">Aryan Chakraborty</div>
     <div class="nav-links">
       <a href="index.html">Projects</a>
-      <a href="mailto:your@email.com">Contact</a>
+      <a href="#" onclick="document.getElementById('contact-overlay').classList.add('open'); return false;">Contact</a>
     </div>
   </nav>
+
+  <!-- CONTACT OVERLAY -->
+  <div class="overlay" id="contact-overlay" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="contact-panel">
+      <h2>Get in touch</h2>
+      <p>I'm open to roles in credit, structured finance, and leveraged finance. Feel free to reach out directly — I'll get back to you promptly.</p>
+      <div class="contact-email">
+        <span>aryannachakraborty@gmail.com</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('aryannachakraborty@gmail.com');this.textContent='Copied!'">Copy</button>
+      </div>
+      <button class="close-btn" onclick="document.getElementById('contact-overlay').classList.remove('open')">Close ↑</button>
+    </div>
+  </div>
 
   <div class="hero">
     <div class="hero-kicker">Financial analysis</div>
