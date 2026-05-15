@@ -1,0 +1,134 @@
+# How to get this site live on GitHub Pages
+# No prior experience needed. Follow these steps exactly.
+
+=============================================================
+STEP 1 — Create a GitHub account (skip if you have one)
+=============================================================
+
+1. Go to https://github.com
+2. Click "Sign up"
+3. Choose a username. This will appear in your site URL, so pick
+   something neutral — e.g. "finance-work" or your initials.
+4. Verify your email address.
+
+
+=============================================================
+STEP 2 — Create a new repository (this is just a folder on GitHub)
+=============================================================
+
+1. Once logged in, click the green "New" button on the left sidebar.
+2. Name the repository exactly:    yourusername.github.io
+   (Replace "yourusername" with your actual GitHub username)
+   Example: if your username is "jsmith", name it "jsmith.github.io"
+3. Set it to PUBLIC (required for free GitHub Pages hosting)
+4. Do NOT tick any of the checkboxes (no README, no .gitignore)
+5. Click "Create repository"
+
+Your site will eventually live at: https://yourusername.github.io
+
+
+=============================================================
+STEP 3 — Upload your files
+=============================================================
+
+1. On the repository page, click "uploading an existing file"
+   (it's a link in the middle of the empty page)
+
+2. Drag and drop your entire "arjo-finance" folder contents:
+   - index.html
+   - projects/ (the whole folder)
+   - assets/ (the whole folder)
+
+   IMPORTANT: Upload the CONTENTS of the folder, not the folder itself.
+   You should see index.html at the top level, not arjo-finance/index.html.
+
+3. Scroll down, add a short commit message like "initial upload"
+4. Click "Commit changes" (green button)
+
+
+=============================================================
+STEP 4 — Turn on GitHub Pages
+=============================================================
+
+1. In your repository, click "Settings" (top menu bar)
+2. In the left sidebar, scroll down and click "Pages"
+3. Under "Branch", change "None" to "main"
+4. Leave the folder as "/ (root)"
+5. Click "Save"
+
+GitHub will now build your site. It takes 1–3 minutes.
+Your URL will be shown on that same Settings > Pages screen.
+
+
+=============================================================
+STEP 5 — Check your site is live
+=============================================================
+
+1. Wait 2–3 minutes
+2. Go to https://yourusername.github.io
+3. You should see the homepage with the project grid.
+
+If it shows a 404 error, wait another 2 minutes and refresh.
+If it still doesn't work, check that index.html is at the
+top level of your repository (not inside a subfolder).
+
+
+=============================================================
+HOW TO ADD A NEW PROJECT
+=============================================================
+
+Every time you finish a new piece of work:
+
+1. Copy   projects/template.html
+   Rename it to something short, e.g. projects/my-new-project.html
+
+2. Open the file and find every line that says "EDIT THIS"
+   Update the title, description, tags, and download links.
+
+3. Drop your actual files (Excel, PDF, PPTX) into assets/files/
+   Update the href links in the Downloads section to match the filename.
+
+4. Open index.html
+   Copy one of the existing <a class="pcard"> blocks.
+   Update the href, title, description, and tags.
+   If you now have more than 6 projects, add class="pcard hidden"
+   to the new card — it will appear under "Load more".
+
+5. Upload the changed files to GitHub:
+   - Go to your repository on github.com
+   - Click "Add file" > "Upload files"
+   - Upload only the files you changed/added
+   - Click "Commit changes"
+
+Your site updates automatically within 1–2 minutes.
+
+
+=============================================================
+THINGS TO CUSTOMISE BEFORE GOING LIVE
+=============================================================
+
+In index.html:
+  - Line ~120: Change the LinkedIn URL to yours
+  - Line ~121: Change the GitHub URL to yours
+  - Line ~125: Change the email address to yours
+
+In projects/template.html (and every project page you make):
+  - Same LinkedIn, GitHub, and email links
+
+In the browser tab title (the <title> tag at the top of each file):
+  - Change "Finance Projects" to whatever you want it to say
+
+
+=============================================================
+CUSTOM DOMAIN (optional, costs ~£10/year)
+=============================================================
+
+If you want a custom URL like "yourname.finance" instead of
+"yourusername.github.io":
+
+1. Buy a domain from Namecheap or Cloudflare Registrar (~£10/year)
+2. Go to GitHub: Settings > Pages > Custom domain
+3. Type your domain and click Save
+4. Follow the DNS instructions GitHub gives you (takes 10–30 min)
+
+This is completely optional. The .github.io URL works fine.

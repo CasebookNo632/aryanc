@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!--
+    ============================================================
+    HOW TO USE THIS TEMPLATE
+    ============================================================
+    1. Copy this file into the /projects/ folder
+    2. Rename it to match your project (e.g. my-project.html)
+    3. Find every line that says EDIT THIS and update the text
+    4. Add your download files to /assets/files/ and update
+       the href links in the Downloads section below
+    5. Remove any download buttons you don't need
+    6. Add a card for it in index.html (see instructions there)
+    ============================================================
+  -->
+  <title>Project Title — Finance Projects</title> <!-- EDIT THIS: change "Project Title" -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --border: rgba(0,0,0,0.08);
+      --border-md: rgba(0,0,0,0.14);
+      --text-primary: #111110;
+      --text-secondary: #666460;
+      --text-tertiary: #999590;
+      --accent: #1A4480;
+      --tag-cr-bg: #E8EEF7; --tag-cr: #0C2D5A;
+      --tag-sf-bg: #E8F3EC; --tag-sf: #0D4A27;
+      --tag-lf-bg: #FDF0E0; --tag-lf: #6B3D00;
+      --tag-eq-bg: #EEE8F7; --tag-eq: #3A1F6B;
+      --tag-mo-bg: #F0EEEA; --tag-mo: #3A3830;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    html { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); font-size: 14px; }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 56px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; }
+    .logo span { color: var(--text-tertiary); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 13px; color: var(--text-secondary); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* BACK BREADCRUMB */
+    .breadcrumb {
+      display: flex; align-items: center; gap: 8px;
+      padding: 14px 40px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px; color: var(--text-tertiary);
+    }
+    .breadcrumb a { color: var(--text-secondary); transition: color 0.15s; }
+    .breadcrumb a:hover { color: var(--text-primary); }
+    .breadcrumb .sep { color: var(--text-tertiary); }
+
+    /* PROJECT HERO */
+    .proj-hero {
+      padding: 56px 40px 44px;
+      border-bottom: 1px solid var(--border);
+      max-width: 900px;
+    }
+    .proj-tags { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tag {
+      font-size: 10px; font-weight: 500; padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .tag-cr { background: var(--tag-cr-bg); color: var(--tag-cr); }
+    .tag-sf { background: var(--tag-sf-bg); color: var(--tag-sf); }
+    .tag-lf { background: var(--tag-lf-bg); color: var(--tag-lf); }
+    .tag-eq { background: var(--tag-eq-bg); color: var(--tag-eq); }
+    .tag-mo { background: var(--tag-mo-bg); color: var(--tag-mo); }
+
+    .proj-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 36px; font-weight: 400; letter-spacing: -0.4px;
+      line-height: 1.2; margin-bottom: 16px;
+    }
+    .proj-hero .lead {
+      font-size: 15px; line-height: 1.8; color: var(--text-secondary);
+      max-width: 560px; font-weight: 300;
+    }
+
+    /* BODY LAYOUT */
+    .proj-body {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      min-height: 60vh;
+    }
+
+    /* MAIN CONTENT */
+    .proj-main {
+      padding: 36px 40px;
+      border-right: 1px solid var(--border);
+    }
+    .content-section { margin-bottom: 36px; }
+    .content-section:last-child { margin-bottom: 0; }
+    .content-section h2 {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 14px;
+    }
+    .content-section p {
+      font-size: 14px; line-height: 1.85; color: var(--text-secondary);
+      font-weight: 300; margin-bottom: 12px;
+    }
+    .content-section p:last-child { margin-bottom: 0; }
+
+    /* DOWNLOADS */
+    .dl-list { display: flex; flex-direction: column; gap: 8px; }
+    .dl-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border-md); border-radius: var(--radius);
+      background: var(--surface); cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: border-color 0.15s, background 0.15s;
+      text-decoration: none; color: inherit;
+    }
+    .dl-btn:hover { background: var(--bg); border-color: var(--text-primary); }
+    .dl-file-icon {
+      width: 32px; height: 32px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+    .dl-info { flex: 1; text-align: left; }
+    .dl-name { font-size: 13px; font-weight: 500; display: block; color: var(--text-primary); }
+    .dl-meta { font-size: 11px; color: var(--text-tertiary); display: block; margin-top: 2px; font-family: 'DM Mono', monospace; }
+    .dl-arrow { font-size: 16px; color: var(--text-tertiary); }
+
+    /* SIDEBAR */
+    .proj-side { padding: 36px 28px; }
+    .side-section { margin-bottom: 28px; }
+    .side-section:last-child { margin-bottom: 0; }
+    .side-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 12px;
+    }
+    .side-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: var(--text-secondary);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .side-item:last-child { border-bottom: none; }
+    .side-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+
+    /* FOOTER */
+    footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      border-top: 1px solid var(--border);
+    }
+    footer p { font-size: 11px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a { font-size: 12px; color: var(--text-tertiary); transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">work<span>.</span></div>
+    <div class="nav-links">
+      <a href="../index.html">Projects</a>
+      <a href="mailto:your@email.com">Contact</a>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="../index.html">Projects</a>
+    <span class="sep">/</span>
+    <span>Project Title</span> <!-- EDIT THIS -->
+  </div>
+
+  <div class="proj-hero">
+    <div class="proj-tags">
+      <!-- EDIT THIS: keep only the tags that apply, delete the rest -->
+      <span class="tag tag-cr">Credit</span>
+      <span class="tag tag-sf">Structured finance</span>
+      <span class="tag tag-lf">LevFin</span>
+      <span class="tag tag-eq">Equity research</span>
+      <span class="tag tag-mo">Excel</span>
+    </div>
+    <h1>Project Title Goes Here</h1> <!-- EDIT THIS -->
+    <p class="lead">
+      A short summary of what this project is and what it covers. Two or three
+      sentences is enough — explain the asset, the instrument, the structure,
+      or the company, and what kind of analysis you did. Keep it factual.
+    </p> <!-- EDIT THIS -->
+  </div>
+
+  <div class="proj-body">
+    <div class="proj-main">
+
+      <!-- BACKGROUND SECTION -->
+      <div class="content-section">
+        <h2>Background</h2>
+        <p>
+          What is this project? Explain the context — what company, instrument,
+          or dataset you were working with, and why the analysis was done.
+          You can mention the sector, the geography, the size of the deal or
+          company, and any relevant market context.
+        </p> <!-- EDIT THIS -->
+        <p>
+          A second paragraph if needed. Keep it factual — no need to explain
+          where you were working or why you did this personally.
+        </p> <!-- EDIT THIS — delete this paragraph if you only need one -->
+      </div>
+
+      <!-- METHODOLOGY SECTION -->
+      <div class="content-section">
+        <h2>Methodology</h2>
+        <p>
+          How did you approach the analysis? What frameworks, models, or data
+          sources did you use? For a credit paper: what financial statements
+          did you spread, how did you build the DSCR, what covenants did you
+          propose. For a structured model: what waterfall logic, what triggers,
+          what stress scenarios. Be specific — this is what a recruiter reads.
+        </p> <!-- EDIT THIS -->
+      </div>
+
+      <!-- DOWNLOADS SECTION -->
+      <div class="content-section">
+        <h2>Downloads</h2>
+        <div class="dl-list">
+
+          <!-- EXCEL FILE — edit href and file size, delete if not applicable -->
+          <a class="dl-btn" href="../assets/files/your-file-name.xlsx" download>
+            <div class="dl-file-icon" style="background:#E8F3EC;">&#128202;</div>
+            <div class="dl-info">
+              <span class="dl-name">Model — filename.xlsx</span> <!-- EDIT THIS -->
+              <span class="dl-meta">Excel · 1.2 MB</span> <!-- EDIT THIS: update file size -->
+            </div>
+            <span class="dl-arrow">&#8595;</span>
+          </a>
+
+          <!-- PDF FILE — edit href and file size, delete if not applicable -->
+          <a class="dl-btn" href="../assets/files/your-file-name.pdf" download>
+            <div class="dl-file-icon" style="background:#FAECE7;">&#128196;</div>
+            <div class="dl-info">
+              <span class="dl-name">Report — filename.pdf</span> <!-- EDIT THIS -->
+              <span class="dl-meta">PDF · 2.4 MB</span> <!-- EDIT THIS: update file size -->
+            </div>
+            <span class="dl-arrow">&#8595;</span>
+          </a>
+
+          <!-- POWERPOINT FILE — edit href and file size, delete if not applicable -->
+          <a class="dl-btn" href="../assets/files/your-file-name.pptx" download>
+            <div class="dl-file-icon" style="background:#E8EEF7;">&#128202;</div>
+            <div class="dl-info">
+              <span class="dl-name">Slides — filename.pptx</span> <!-- EDIT THIS -->
+              <span class="dl-meta">PPTX · 3.8 MB</span> <!-- EDIT THIS: update file size -->
+            </div>
+            <span class="dl-arrow">&#8595;</span>
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="proj-side">
+
+      <div class="side-section">
+        <div class="side-label">Disciplines</div>
+        <!-- EDIT THIS: delete items that don't apply, add new ones -->
+        <div class="side-item"><div class="side-dot" style="background:#0D4A27;"></div>Credit underwriting</div>
+        <div class="side-item"><div class="side-dot" style="background:#0D4A27;"></div>DSCR modelling</div>
+        <div class="side-item"><div class="side-dot" style="background:#0D4A27;"></div>Waterfall logic</div>
+        <div class="side-item"><div class="side-dot" style="background:#0D4A27;"></div>Stress testing</div>
+        <div class="side-item"><div class="side-dot" style="background:#0D4A27;"></div>Rating analysis</div>
+      </div>
+
+      <div class="side-section">
+        <div class="side-label">Tools used</div>
+        <!-- EDIT THIS: delete items that don't apply -->
+        <div class="side-item"><div class="side-dot" style="background:#999590;"></div>Excel</div>
+        <div class="side-item"><div class="side-dot" style="background:#999590;"></div>Python</div>
+        <div class="side-item"><div class="side-dot" style="background:#999590;"></div>PowerPoint</div>
+        <div class="side-item"><div class="side-dot" style="background:#999590;"></div>Word</div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <a href="../index.html" style="font-size:12px; color:var(--text-secondary);">&#8592; All projects</a>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+      <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>

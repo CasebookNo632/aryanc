@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Projects</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --border: rgba(0,0,0,0.08);
+      --border-md: rgba(0,0,0,0.14);
+      --text-primary: #111110;
+      --text-secondary: #666460;
+      --text-tertiary: #999590;
+      --accent: #1A4480;
+      --accent-light: #E8EEF7;
+      --accent-text: #0C2D5A;
+      --tag-cr-bg: #E8EEF7; --tag-cr: #0C2D5A;
+      --tag-sf-bg: #E8F3EC; --tag-sf: #0D4A27;
+      --tag-lf-bg: #FDF0E0; --tag-lf: #6B3D00;
+      --tag-eq-bg: #EEE8F7; --tag-eq: #3A1F6B;
+      --tag-mo-bg: #F0EEEA; --tag-mo: #3A3830;
+      --radius: 10px;
+      --radius-sm: 6px;
+    }
+
+    html { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text-primary); font-size: 14px; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; height: 56px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: -0.3px; }
+    .logo span { color: var(--text-tertiary); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { font-size: 13px; color: var(--text-secondary); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-primary); }
+
+    /* HERO */
+    .hero {
+      padding: 80px 40px 64px;
+      border-bottom: 1px solid var(--border);
+      max-width: 860px;
+    }
+    .hero-kicker {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 48px; font-weight: 400; line-height: 1.15;
+      letter-spacing: -0.5px; margin-bottom: 18px;
+      color: var(--text-primary);
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero p {
+      font-size: 15px; line-height: 1.8; color: var(--text-secondary);
+      max-width: 520px; margin-bottom: 32px; font-weight: 300;
+    }
+    .disciplines { display: flex; gap: 8px; flex-wrap: wrap; }
+    .disc {
+      font-size: 12px; padding: 5px 12px;
+      border: 1px solid var(--border-md);
+      border-radius: 20px; color: var(--text-secondary);
+      background: var(--surface);
+    }
+
+    /* PROJECT SECTION */
+    .projects-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .projects-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; color: var(--text-tertiary);
+    }
+    .projects-count span { color: var(--text-primary); }
+    .filters { display: flex; gap: 6px; }
+    .filter-btn {
+      font-size: 12px; padding: 5px 12px;
+      border: 1px solid var(--border-md); border-radius: 20px;
+      color: var(--text-secondary); background: transparent;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.15s;
+    }
+    .filter-btn:hover { border-color: var(--text-primary); color: var(--text-primary); }
+    .filter-btn.active {
+      background: var(--text-primary); color: var(--bg);
+      border-color: var(--text-primary);
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+    .grid-inner {
+      display: contents;
+    }
+
+    .pcard {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px;
+      cursor: pointer;
+      display: flex; flex-direction: column; gap: 14px;
+      transition: background 0.15s;
+      text-decoration: none; color: inherit;
+    }
+    .pcard:nth-child(3n) { border-right: none; }
+    .pcard:hover { background: var(--bg); }
+
+    .pcard-top { display: flex; align-items: flex-start; justify-content: space-between; }
+    .pcard-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+    }
+    .pcard-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px; color: var(--text-tertiary);
+    }
+    .pcard h3 { font-size: 14px; font-weight: 500; line-height: 1.4; }
+    .pcard p { font-size: 12px; color: var(--text-secondary); line-height: 1.7; flex: 1; }
+    .pcard-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tag {
+      font-size: 10px; font-weight: 500; padding: 3px 8px;
+      border-radius: 20px;
+    }
+    .tag-cr { background: var(--tag-cr-bg); color: var(--tag-cr); }
+    .tag-sf { background: var(--tag-sf-bg); color: var(--tag-sf); }
+    .tag-lf { background: var(--tag-lf-bg); color: var(--tag-lf); }
+    .tag-eq { background: var(--tag-eq-bg); color: var(--tag-eq); }
+    .tag-mo { background: var(--tag-mo-bg); color: var(--tag-mo); }
+
+    /* LOAD MORE */
+    .load-more-wrap {
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px; border-top: 1px solid var(--border);
+    }
+    #load-more-btn {
+      font-size: 13px; padding: 8px 20px;
+      border: 1px solid var(--border-md); border-radius: 20px;
+      color: var(--text-secondary); background: transparent;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.15s;
+    }
+    #load-more-btn:hover { border-color: var(--text-primary); color: var(--text-primary); }
+
+    /* FOOTER */
+    footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 40px;
+      border-top: 1px solid var(--border);
+    }
+    footer p { font-size: 11px; color: var(--text-tertiary); font-family: 'DM Mono', monospace; }
+    .footer-links { display: flex; gap: 16px; }
+    .footer-links a { font-size: 12px; color: var(--text-tertiary); transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    /* HIDDEN CARDS (for load more) */
+    .pcard.hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">work<span>.</span></div>
+    <div class="nav-links">
+      <a href="index.html">Projects</a>
+      <a href="mailto:your@email.com">Contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-kicker">Financial analysis</div>
+    <h1>Models, case studies,<br>and <em>structured</em> work.</h1>
+    <p>A collection of independent finance projects spanning credit analysis, structured products, and equity research. Click any project to read more and download the files.</p>
+    <div class="disciplines">
+      <span class="disc">Credit</span>
+      <span class="disc">Structured finance</span>
+      <span class="disc">Leveraged finance</span>
+      <span class="disc">Equity research</span>
+    </div>
+  </div>
+
+  <div class="projects-bar">
+    <div class="projects-count"><span id="proj-count">6</span> projects</div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProjects(this, 'all')">All</button>
+      <button class="filter-btn" onclick="filterProjects(this, 'cr')">Credit</button>
+      <button class="filter-btn" onclick="filterProjects(this, 'sf')">Structured finance</button>
+      <button class="filter-btn" onclick="filterProjects(this, 'eq')">Equity</button>
+    </div>
+  </div>
+
+  <div class="grid" id="proj-grid">
+
+    <!--
+      HOW TO ADD A NEW PROJECT:
+      1. Copy one of the <a class="pcard"> blocks below
+      2. Change the href to your new project page (e.g. projects/my-new-project.html)
+      3. Change the data-cat to match the filter (cr, sf, lf, eq — or multiple e.g. "cr lf")
+      4. Update the icon colour, number, title, description, and tags
+      5. Save and push to GitHub — done.
+    -->
+
+    <a class="pcard" href="projects/arcadia-abs.html" data-cat="sf">
+      <div class="pcard-top">
+        <div class="pcard-icon" style="background:#E8F3EC;">&#127981;</div>
+        <span class="pcard-num">01</span>
+      </div>
+      <h3>Arcadia Securitisation 2026-1</h3>
+      <p>£500m multi-asset ABS/RMBS/CLO. Waterfall logic, OC/IC triggers, stress scenarios, and shadow rating framework.</p>
+      <div class="pcard-tags">
+        <span class="tag tag-sf">Structured finance</span>
+        <span class="tag tag-mo">Excel</span>
+      </div>
+    </a>
+
+    <a class="pcard" href="projects/mpact-apg.html" data-cat="cr">
+      <div class="pcard-top">
+        <div class="pcard-icon" style="background:#E8EEF7;">&#128196;</div>
+        <span class="pcard-num">02</span>
+      </div>
+      <h3>MPACT Group — APG credit paper</h3>
+      <p>End-to-end credit paper for a Scottish SME. Lending proposition, CFADS/DSCR build, working capital analysis, and risk section.</p>
+      <div class="pcard-tags">
+        <span class="tag tag-cr">Credit</span>
+        <span class="tag tag-mo">Excel · PDF</span>
+      </div>
+    </a>
+
+    <a class="pcard" href="projects/silverstone-rmbs.html" data-cat="sf">
+      <div class="pcard-top">
+        <div class="pcard-icon" style="background:#EEE8F7;">&#127981;</div>
+        <span class="pcard-num">03</span>
+      </div>
+      <h3>Nationwide Silverstone RMBS — shadow rating</h3>
+      <p>Tranche-level shadow rating applying Fitch/Moody's criteria to a UK prime RMBS structure.</p>
+      <div class="pcard-tags">
+        <span class="tag tag-sf">RMBS</span>
+        <span class="tag tag-mo">PDF</span>
+      </div>
+    </a>
+
+    <a class="pcard" href="projects/woodward-revenue.html" data-cat="eq">
+      <div class="pcard-top">
+        <div class="pcard-icon" style="background:#FDF0E0;">&#128200;</div>
+        <span class="pcard-num">04</span>
+      </div>
+      <h3>Woodward Inc — bottom-up revenue model</h3>
+      <p>Seven sub-segment revenue build with five-year projections, scenario analysis, and sensitivity tables.</p>
+      <div class="pcard-tags">
+        <span class="tag tag-eq">Equity research</span>
+        <span class="tag tag-mo">Excel</span>
+      </div>
+    </a>
+
+    <a class="pcard" href="projects/barclays-levfin.html" data-cat="cr lf">
+      <div class="pcard-top">
+        <div class="pcard-icon" style="background:#FDF0E0;">&#128203;</div>
+        <span class="pcard-num">05</span>
+      </div>
+      <h3>Barclays LevFin — credit sanctioning prep</h3>
+      <p>Leveraged finance credit analysis pack prepared for a Barclays Wholesale Credit Sanctioning analyst process.</p>
+      <div class="pcard-tags">
+        <span class="tag tag-lf">LevFin</span>
+        <span class="tag tag-cr">Credit</span>
+        <span class="tag tag-mo">PDF · PPTX</span>
+      </div>
+    </a>
+
+    <a class="pcard" href="projects/arcadia-guide.html" data-cat="sf">
+      <div class="pcard-top">
+        <div class="pcard-icon" style="background:#E8F3EC;">&#128218;</div>
+        <span class="pcard-num">06</span>
+      </div>
+      <h3>Arcadia ABS — structuring guide</h3>
+      <p>Companion written guide to the Arcadia model. Waterfall mechanics, trigger logic, rating methodology, and stress interpretation.</p>
+      <div class="pcard-tags">
+        <span class="tag tag-sf">ABS · CLO</span>
+        <span class="tag tag-mo">PDF</span>
+      </div>
+    </a>
+
+    <!-- HIDDEN CARDS — shown when user clicks "Load more" -->
+    <!-- Add future projects here with class="pcard hidden" -->
+    <!-- Example:
+    <a class="pcard hidden" href="projects/my-new-project.html" data-cat="cr">
+      <div class="pcard-top">
+        <div class="pcard-icon" style="background:#E8EEF7;">&#128196;</div>
+        <span class="pcard-num">07</span>
+      </div>
+      <h3>My new project title</h3>
+      <p>Short description of what the project covers.</p>
+      <div class="pcard-tags">
+        <span class="tag tag-cr">Credit</span>
+        <span class="tag tag-mo">Excel</span>
+      </div>
+    </a>
+    -->
+
+  </div>
+
+  <div class="load-more-wrap" id="load-more-wrap" style="display:none;">
+    <button id="load-more-btn" onclick="loadMore()">Load more projects</button>
+  </div>
+
+  <footer>
+    <p>Built on GitHub Pages</p>
+    <div class="footer-links">
+      <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+      <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+    </div>
+  </footer>
+
+  <script>
+    function filterProjects(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      var cards = document.querySelectorAll('.pcard:not(.hidden)');
+      var count = 0;
+      cards.forEach(function(c) {
+        var match = cat === 'all' || c.dataset.cat.indexOf(cat) !== -1;
+        c.style.display = match ? 'flex' : 'none';
+        if (match) count++;
+      });
+      document.getElementById('proj-count').textContent = count;
+    }
+
+    // Check if there are any hidden cards — if so, show Load More button
+    (function() {
+      var hidden = document.querySelectorAll('.pcard.hidden');
+      if (hidden.length > 0) {
+        document.getElementById('load-more-wrap').style.display = 'flex';
+      }
+    })();
+
+    function loadMore() {
+      var hidden = document.querySelectorAll('.pcard.hidden');
+      hidden.forEach(function(c) { c.classList.remove('hidden'); });
+      document.getElementById('load-more-wrap').style.display = 'none';
+      document.getElementById('proj-count').textContent =
+        document.querySelectorAll('.pcard').length;
+    }
+  </script>
+
+</body>
+</html>
